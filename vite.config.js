@@ -51,6 +51,13 @@ export default defineConfig({
     },
   },
   server: {
+    proxy: {
+      '/demo-backend': {
+        target: 'http://127.0.0.1:3000',
+        changeOrigin: true,
+        rewrite: path => path.replace(/^\/demo-backend/, ''),
+      },
+    },
     host: true,
     strictPort: true,
     cors: true,
